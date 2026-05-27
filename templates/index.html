@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>StudyFlash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>StudyFlash</h1>
+        <nav>
+            <a href="{{ url_for('add') }}">Add Flashcard</a>
+        </nav>
+
+        <h2>Flashcards</h2>
+        {% if normal_cards %}
+            <h3>Normal Cards</h3>
+            <ul class="flashcards">
+                {% for card in normal_cards %}
+                <li class="card">
+                    <div class="question">{{ card.question }}</div>
+                    <div class="answer">{{ card.answer }}</div>
+                    <div class="subject">Subject: {{ card.subject or 'N/A' }}</div>
+                    <div class="actions">
+                        <form action="{{ url_for('mark_difficult', id=card.id) }}" method="post" style="display:inline;">
+                            <button type="submit">
+                                {% if card.difficult %}Mark Easy{% else %}Mark Difficult{% endif %}
+                            </button>
+                        </form>
+                        <a href="{{ url_for('edit', id=card.id) }}">Edit</a>
+                        <form action="{{ url_for('delete', id=card.id) }}" method="post" style="display:inline;" onsubmit="return confirm('Delete this flashcard?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No normal flashcards yet. <a href="{{ url_for('add') }}">Add one</a>.</p>
+        {% endif %}
+
+        {% if difficult_cards %}
+            <h3>Difficult Cards (Weak Topics)</h3>
+            <ul class="flashcards">
+                {% for card in difficult_cards %}
+                <li class="card difficult">
+                    <div class="question">{{ card.question }}</div>
+                    <div class="answer">{{ card.answer }}</div>
+                    <div class="subject">Subject: {{ card.subject or 'N/A' }}</div>
+                    <div class="actions">
+                        <form action="{{ url_for('mark_difficult', id=card.id) }}" method="post" style="display:inline;">
+                            <button type="submit">Mark Easy</button>
+                        </form>
+                        <a href="{{ url_for('edit', id=card.id) }}">Edit</a>
+                        <form action="{{ url_for('delete', id=card.id) }}" method="post" style="display:inline;" onsubmit="return confirm('Delete this flashcard?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No difficult flashcards yet.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

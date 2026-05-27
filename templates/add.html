@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Flashcard - StudyFlash</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Add Flashcard</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Back to List</a>
+        </nav>
+        <form method="POST">
+            <div class="form-group">
+                <label for="question">Question:</label>
+                <input type="text" id="question" name="question" required>
+            </div>
+            <div class="form-group">
+                <label for="answer">Answer:</label>
+                <input type="text" id="answer" name="answer" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Subject (optional):</label>
+                <input type="text" id="subject" name="subject">
+            </div>
+            <button type="submit">Add Flashcard</button>
+        </form>
+    </div>
+</body>
+</html>
